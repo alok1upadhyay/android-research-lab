@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:case:1.0.0",
+  "title": "Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "objective",
+    "state",
+    "scope",
+    "artifacts",
+    "environments",
+    "evidence",
+    "observations",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": "string",
+      "enum": ["draft", "scoped", "running", "blocked", "closed", "cancelled"]
+    },
+    "scope": {
+      "$ref": "urn:srew:schema:scope:1.0.0"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_id", "description"],
+        "properties": {
+          "target_id": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "target_type": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:artifact:1.0.0" }
+    },
+    "environments": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:environment:1.0.0" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:evidence:1.0.0" }
+    },
+    "observations": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:observation:1.0.0" }
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:claim:1.0.0" }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "claim_id", "summary"],
+        "properties": {
+          "finding_id": { "type": "string", "minLength": 1 },
+          "claim_id": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

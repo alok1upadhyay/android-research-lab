@@ -1,0 +1,13 @@
+{
+  "acquired_at": "2026-12-13T08:30:37.299955+00:00",
+  "artifact_path": "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+  "evidence": {
+    "reused": false,
+    "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+    "size_bytes": 9511288,
+    "source_path": "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+    "stored_path_note": "local/evidence/sha256/<sha256> (gitignored)"
+  },
+  "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+  "size_bytes": 9511288
+}

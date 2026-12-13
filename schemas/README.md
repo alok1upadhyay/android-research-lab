@@ -1,0 +1,22 @@
+# JSON Schemas — versioning strategy
+
+Every document validated by this workbench MUST include:
+
+```json
+"schema_version": "1.0.0"
+```
+
+## Rules
+
+1. **Pin meaning:** `schema_version` identifies the contract that applied when the
+   document was written. Historical cases keep their written version.
+2. **No silent reinterpretation:** validators for version `N` MUST NOT accept a
+   document that declares a different `schema_version` unless an explicit
+   migration tool rewrites the document.
+3. **Additive changes:** backward-compatible field additions require a new minor
+   version (`1.1.0`) and dual support only via explicit migration or multi-version
+   validators — not by loosening old documents in place.
+4. **Breaking changes:** require a new major version (`2.0.0`) and a migration note
+   in an ADR.
+
+M1 ships schema family **1.0.0** only.

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:claim:1.0.0",
+  "title": "Claim",
+  "description": "status and confidence are independent. confirmed requires human confirmation and evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "statement",
+    "status",
+    "confidence",
+    "evidence_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "tool_alert",
+        "human_hypothesis",
+        "ai_hypothesis",
+        "corroborated",
+        "confirmed",
+        "rejected",
+        "unresolved"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "impact": {
+      "type": "string"
+    },
+    "prerequisites": {
+      "type": "string"
+    },
+    "confirmed_by": {
+      "type": "string",
+      "enum": ["human"]
+    },
+    "confirmed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "confirmed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "required": [
+          "evidence_ids",
+          "confirmed_by",
+          "impact",
+          "prerequisites"
+        ],
+        "properties": {
+          "confirmed_by": { "const": "human" },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "impact": { "type": "string", "minLength": 1 },
+          "prerequisites": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}

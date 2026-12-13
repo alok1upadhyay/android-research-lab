@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "authorisation": "Independently owned training application under operator control (hearing-companion-lab).",
+  "in_scope": [
+    "Static hashing of the owned debug artifact",
+    "Environment provenance recording",
+    "Schema-validated case metadata"
+  ],
+  "out_of_scope": [
+    "Network testing",
+    "Dynamic instrumentation",
+    "Decompilation automation",
+    "Production systems",
+    "Vulnerability confirmation"
+  ],
+  "lab_only": true,
+  "capabilities": ["static.read", "static.hash", "env.record"]
+}

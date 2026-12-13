@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "001-owned-android-inventory",
+  "objective": "Establish reproducible SHA-256 identity and environment provenance for an owned training application debug artifact. No vulnerability assessment.",
+  "state": "scoped",
+  "scope": {
+    "schema_version": "1.0.0",
+    "authorisation": "Independently owned training application under operator control (hearing-companion-lab).",
+    "in_scope": [
+      "Static hashing of the owned debug artifact",
+      "Environment provenance recording",
+      "Schema-validated case metadata"
+    ],
+    "out_of_scope": [
+      "Network testing",
+      "Dynamic instrumentation",
+      "Decompilation automation",
+      "Production systems",
+      "Vulnerability confirmation"
+    ],
+    "lab_only": true,
+    "capabilities": ["static.read", "static.hash", "env.record"]
+  },
+  "targets": [
+    {
+      "target_id": "owned-training-app",
+      "description": "Independently owned hearing-companion-lab Android application (training subject).",
+      "target_type": "mobile_application"
+    }
+  ],
+  "artifacts": [
+    {
+      "schema_version": "1.0.0",
+      "artifact_id": "owned-debug-apk",
+      "media_type": "application/octet-stream",
+      "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+      "size_bytes": 9511288,
+      "source_path": "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+      "acquired_at": "2026-12-13T08:30:37.299955+00:00",
+      "notes": "Referenced in place; not copied into Git. Content-addressed copy may exist under local/evidence/sha256/ (gitignored)."
+    }
+  ],
+  "environments": [
+    {
+      "schema_version": "1.0.0",
+      "recorded_at": "2026-12-13T08:30:38.506204+00:00",
+      "os": "Darwin",
+      "os_version": "25.5.0",
+      "architecture": "arm64",
+      "python_version": "3.15.3",
+      "tools": {
+        "adb": "Android Debug Bridge version 1.0.41",
+        "apktool": "2.12.1",
+        "frida": "17.31.1",
+        "jadx": "1.5.7",
+        "ollama": "ollama version is 0.40.21"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "schema_version": "1.0.0",
+      "evidence_id": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+      "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+      "size_bytes": 9511288,
+      "stored_path": "local/evidence/sha256/084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+      "provenance": {
+        "source_path": "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "method": "copy_from_source",
+        "recorded_at": "2026-12-13T08:30:37.299955+00:00",
+        "tool": "hash_sample.py",
+        "notes": "SHA-256 establishes byte identity only, not authenticity or full chain of custody."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "OBS-1",
+      "statement": "Owned debug artifact hashed to 084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40 (9511288 bytes).",
+      "observer": "tool",
+      "evidence_ids": [
+        "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40"
+      ],
+      "recorded_at": "2026-12-13T08:30:37.299955+00:00"
+    }
+  ],
+  "claims": [],
+  "findings": []
+}

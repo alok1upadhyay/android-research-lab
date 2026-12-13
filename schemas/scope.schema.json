@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:scope:1.0.0",
+  "title": "Scope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authorisation",
+    "in_scope",
+    "out_of_scope",
+    "lab_only",
+    "capabilities"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Contract version for this Scope document."
+    },
+    "authorisation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable statement of permission to investigate."
+    },
+    "in_scope": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "lab_only": {
+      "type": "boolean"
+    },
+    "capabilities": {
+      "type": "array",
+      "description": "Explicit allowed operations for this case.",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["static.read", "static.hash", "env.record"]
+      }
+    }
+  }
+}

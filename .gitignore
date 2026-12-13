@@ -52,6 +52,10 @@ cookies.txt
 # --- Local working tree (samples, decoded output, raw evidence) ---
 /local/**
 !/local/.gitkeep
+!/local/evidence/
+!/local/evidence/.gitkeep
+!/local/evidence/sha256/
+!/local/evidence/sha256/.gitkeep
 
 # Common decode / decompile output directory names anywhere in the tree
 /decompiled/

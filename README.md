@@ -1,103 +1,79 @@
-# Android Research Lab
+# Security Research Workbench
 
-Generic workspace for Android reverse engineering, mobile application security
-research, malware-analysis learning and technical reporting.
+Generic, evidence-driven workspace for security research engineering.
 
-This repository holds reusable methodology, scripts, instrumentation hooks,
-case templates and sanitised reports. Working samples, decoded trees and raw
-evidence stay under `local/` and are excluded from Git.
+**Long-term shape:** target-agnostic core + platform adapters + tool adapters +
+standards knowledge + evidence/claim lifecycle + optional AI review.
 
-## Scope
+**Android is the first adapter / proving ground**, not the architectural boundary.
+The repository directory is still named `android-research-lab` for continuity.
 
-In scope:
+Working samples, decoded trees and raw evidence stay under `local/` (Git-ignored).
 
-- Static analysis of Android application packages (APK/AAB) you are authorised to study
-- Dynamic analysis on emulators or dedicated lab devices
-- Smali/DEX review, Frida instrumentation and related automation
-- Structured note-taking, evidence correlation and technical reporting
-- Controlled exercises against owned apps or intentionally vulnerable training apps
+## M1 capabilities (current)
 
-Out of scope by default:
+- JSON Schemas (`schema_version` **1.0.0**) for Scope, Artifact, Environment,
+  Evidence, Observation, Claim, and Case
+- `hash_sample.py` — streaming SHA-256; optional content-addressed store
+- `record_env.py` — OS/Python/tool versions (no secrets)
+- `validate_scope.py` — fail-closed M1 capabilities
+- `validate_case.py` — schema + human confirmation rules for `confirmed` claims
+- Case `001-owned-android-inventory` — owned training APK identity only
 
-- Unauthorised testing of production systems or third-party accounts
-- Collecting or retaining personal data beyond what a case explicitly requires
-- Committing binaries, secrets or unredacted evidence to Git
+## M1 limitations
 
-## Tool categories
+- No JADX/Frida/MobSF automation
+- No workflow orchestrator / DAG
+- No AI review
+- No dynamic or network capabilities in Scope
+- No corroboration engine
 
-| Category | Typical tools |
-|----------|----------------|
-| Platform | Android SDK, ADB, emulator / AVD |
-| Static | JADX, APKTool, strings / resource inspection |
-| Dynamic | ADB, Logcat, Frida |
-| Native (optional) | Ghidra, related disassemblers |
-| Automation | Python, Bash |
-| Detection / triage (optional) | YARA, MobSF, Objection |
+## Setup
 
-Record exact versions used for each case. See `docs/environment.md`.
+```bash
+cd /path/to/android-research-lab
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+## Run tests
+
+```bash
+.venv/bin/pytest
+```
+
+## Example commands
+
+```bash
+.venv/bin/python scripts/python/hash_sample.py /path/to/artifact
+.venv/bin/python scripts/python/hash_sample.py --store /path/to/artifact
+.venv/bin/python scripts/python/record_env.py
+.venv/bin/python scripts/python/validate_scope.py cases/001-owned-android-inventory/metadata/scope.json
+.venv/bin/python scripts/python/validate_case.py cases/001-owned-android-inventory/metadata/case.json
+```
 
 ## Directory structure
 
 ```text
-docs/                 Methodology, safety and environment notes
-cases/                One directory per investigation
-cases/_template/      Copy this when starting a new case
-scripts/python/       Reusable Python utilities
-scripts/shell/        Reusable shell helpers
-hooks/                Reusable Frida scripts (observe-only by default)
-reports/templates/    Report skeletons
-tests/fixtures/       Harmless fixtures for script tests
-local/                Samples, decoded output, logs (not committed)
+docs/                 Methodology, safety, environment, ADRs
+schemas/              JSON Schema contracts (core)
+scripts/python/       M1 utilities + srew package
+cases/                Investigations
+cases/_template/      Copy for new cases
+reports/templates/    Report skeleton
+tests/                pytest suite
+local/                Samples and evidence (not committed)
+hooks/                Future Frida scripts (not a Python package named frida)
 ```
 
-## Starting a research case
+## Safety
 
-1. Confirm authorisation and write the objective in a new case folder.
-2. Copy `cases/_template/` to `cases/NNN-short-name/`.
-3. Fill `README.md` (objective, scope, authorisation) and `plan.md`.
-4. Place samples only under `local/` (for example `local/samples/`).
-5. Record SHA-256 and tool versions in the case notes — not the binary in Git.
-6. Work through static and dynamic analysis; keep raw output in `local/`.
-7. Record findings with confidence and false-positive notes in `findings.md`.
-8. If sharing externally, draft from `reports/templates/investigation-report.md`
-   and redact before commit or distribution.
+- Analyse only authorised targets.
+- Prefer lab/emulator environments for untrusted samples.
+- Scanner or AI output is never automatic confirmation.
+- See `docs/safety-and-scope.md` and `docs/adr/`.
 
-## Safety and authorisation
+## Sibling repositories
 
-- Analyse only samples and systems you are permitted to examine.
-- Prefer emulators and isolated lab networks for unknown or malicious packages.
-- Treat scanner output as leads, not proof.
-- Protect credentials, tokens and personal information; never commit them.
-- Preserve evidence integrity (hashes, timestamps, tool versions).
-
-Details: `docs/safety-and-scope.md` and `docs/methodology.md`.
-
-## Script development conventions
-
-### Bash (`scripts/shell/`)
-
-- Use a shebang (`#!/usr/bin/env bash`).
-- Prefer `set -euo pipefail` for non-interactive utilities.
-- Validate inputs; fail with clear messages.
-- Quote paths; avoid `eval`.
-- Do not delete or overwrite user data without an explicit confirmation flag.
-
-### Python (`scripts/python/`)
-
-- Prefer type annotations and an explicit CLI (`argparse` or equivalent).
-- Validate paths and inputs before reading or writing.
-- Use logging instead of ad-hoc prints for reusable tools.
-- Handle errors without swallowing them silently.
-- Add unit tests under `tests/` for non-trivial reusable logic.
-
-### Frida JavaScript (`hooks/`)
-
-- State target assumptions (package, Android version, architecture) in comments.
-- Default to observe-only hooks that call through to the original implementation.
-- Document method names and overloads being hooked.
-- Never hard-code secrets, tokens or personal data.
-- Use only on authorised targets in a lab environment.
-
-## Changelog
-
-See `CHANGELOG.md`.
+- Owned training app: `hearing-companion-lab` (do not absorb)
+- Target-specific research: keep separate; do not merge proprietary artefacts here

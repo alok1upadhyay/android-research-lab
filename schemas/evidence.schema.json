@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:evidence:1.0.0",
+  "title": "Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "sha256",
+    "size_bytes",
+    "stored_path",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Prefer the sha256 hex digest as the evidence_id."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Byte identity only — not authenticity or full custody."
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stored_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path under local/evidence/sha256/ (gitignored content)."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_path", "method", "recorded_at"],
+      "properties": {
+        "source_path": { "type": "string", "minLength": 1 },
+        "method": {
+          "type": "string",
+          "enum": ["copy_from_source", "hash_only"]
+        },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "tool": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

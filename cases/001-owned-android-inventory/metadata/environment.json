@@ -1,0 +1,15 @@
+{
+  "architecture": "arm64",
+  "os": "Darwin",
+  "os_version": "25.5.0",
+  "python_version": "3.15.3",
+  "recorded_at": "2026-12-13T08:30:38.506204+00:00",
+  "schema_version": "1.0.0",
+  "tools": {
+    "adb": "Android Debug Bridge version 1.0.41",
+    "apktool": "2.12.1",
+    "frida": "17.31.1",
+    "jadx": "1.5.7",
+    "ollama": "ollama version is 0.40.21"
+  }
+}

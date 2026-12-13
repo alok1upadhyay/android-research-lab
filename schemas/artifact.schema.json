@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:artifact:1.0.0",
+  "title": "Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "media_type",
+    "sha256",
+    "size_bytes",
+    "source_path"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable case-local identifier for this artifact."
+    },
+    "media_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Generic media/type label (e.g. application/octet-stream)."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path where the artifact was read; may be outside the repo."
+    },
+    "acquired_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

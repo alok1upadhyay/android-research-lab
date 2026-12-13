@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:environment:1.0.0",
+  "title": "Environment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "recorded_at",
+    "os",
+    "os_version",
+    "architecture",
+    "python_version",
+    "tools"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "os": {
+      "type": "string",
+      "minLength": 1
+    },
+    "os_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "architecture": {
+      "type": "string",
+      "minLength": 1
+    },
+    "python_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tools": {
+      "type": "object",
+      "description": "Map of tool name to version string or null if unavailable.",
+      "additionalProperties": {
+        "type": ["string", "null"]
+      }
+    }
+  }
+}
