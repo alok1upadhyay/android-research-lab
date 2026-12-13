@@ -1,0 +1,92 @@
+# --- Secrets and environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*_rsa
+*_dsa
+*_ecdsa
+*_ed25519
+id_rsa
+id_dsa
+credentials.json
+secrets.json
+cookies.txt
+
+# --- Application and native binaries ---
+*.apk
+*.aab
+*.apks
+*.xapk
+*.dex
+*.odex
+*.vdex
+*.so
+*.dll
+*.dylib
+*.bin
+*.img
+*.iso
+*.elf
+
+# --- Archives often used as sample containers (keep fixtures explicit) ---
+*.zip
+*.7z
+*.rar
+!tests/fixtures/**/*.zip
+
+# --- Captures, dumps and bulky runtime evidence ---
+*.log
+*.pcap
+*.pcapng
+*.har
+*.hprof
+*.dmp
+*.bugreport
+*.trace
+
+# --- Local working tree (samples, decoded output, raw evidence) ---
+/local/**
+!/local/.gitkeep
+
+# Common decode / decompile output directory names anywhere in the tree
+/decompiled/
+/decoded/
+/apktool_out/
+/jadx_out/
+**/apktool.yml
+
+# --- Python / tooling noise ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- Editors and OS ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+
+# --- Exceptions: harmless training fixtures may include XML/Smali/text ---
+# Binary and sample rules above still apply unless a fixture is explicitly
+# allow-listed here. Prefer tiny text fixtures under tests/fixtures/.
+!tests/fixtures/**/*.xml
+!tests/fixtures/**/*.smali
+!tests/fixtures/**/*.txt
+!tests/fixtures/**/*.json
+!tests/fixtures/**/*.md
