@@ -57,3 +57,11 @@ def test_validate_scope_cli_fail_closed(tmp_path: Path) -> None:
     proc = _run("validate_scope.py", str(path), check=False)
     assert proc.returncode == 1
     assert "static.hash" in proc.stderr
+
+
+def test_validate_case_cli_accepts_case_001() -> None:
+    proc = _run(
+        "validate_case.py",
+        "cases/001-owned-android-inventory/metadata/case.json",
+    )
+    assert "OK" in proc.stdout

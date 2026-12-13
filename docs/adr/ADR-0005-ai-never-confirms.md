@@ -12,9 +12,12 @@ consensus and false confirmation.
 
 - No AI/Ollama integration in M1.
 - Claim status `confirmed` requires `confirmed_by: human`, evidence IDs,
-  impact, and prerequisites.
+  impact, prerequisites, and M1.5 product/repro/severity references.
 - AI may later emit `ai_hypothesis` only after an evaluation harness exists.
+- Full Claim status semantics (including `corroborated` ≠ `confirmed`) are in
+  ADR-0008.
 
 ## Consequences
 
 Scanner/AI outputs cannot become findings without human confirmation.
+`corroborated` never bypasses the confirmation gate.

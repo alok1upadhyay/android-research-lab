@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:srew:schema:claim:1.0.0",
+  "$id": "urn:srew:schema:claim:1.1.0",
   "title": "Claim",
-  "description": "status and confidence are independent. confirmed requires human confirmation and evidence.",
+  "description": "status and confidence are independent. confirmed requires human confirmation, evidence, and M1.5 product/repro/severity references.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -16,7 +16,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "claim_id": {
       "type": "string",
@@ -52,6 +52,18 @@
     "prerequisites": {
       "type": "string"
     },
+    "affected_product_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reproduction_package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity_assessment_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "confirmed_by": {
       "type": "string",
       "enum": ["human"]
@@ -75,7 +87,10 @@
           "evidence_ids",
           "confirmed_by",
           "impact",
-          "prerequisites"
+          "prerequisites",
+          "affected_product_id",
+          "reproduction_package_id",
+          "severity_assessment_id"
         ],
         "properties": {
           "confirmed_by": { "const": "human" },
@@ -85,7 +100,10 @@
             "items": { "type": "string", "minLength": 1 }
           },
           "impact": { "type": "string", "minLength": 1 },
-          "prerequisites": { "type": "string", "minLength": 1 }
+          "prerequisites": { "type": "string", "minLength": 1 },
+          "affected_product_id": { "type": "string", "minLength": 1 },
+          "reproduction_package_id": { "type": "string", "minLength": 1 },
+          "severity_assessment_id": { "type": "string", "minLength": 1 }
         }
       }
     }

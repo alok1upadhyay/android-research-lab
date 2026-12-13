@@ -45,6 +45,11 @@ def build_registry() -> Registry:
     return registry
 
 
+def clear_schema_cache() -> None:
+    """Drop cached schema registry (tests / after schema edits in-process)."""
+    build_registry.cache_clear()
+
+
 def load_schema(name: str) -> dict[str, Any]:
     path = schemas_dir() / f"{name}.schema.json"
     if not path.is_file():

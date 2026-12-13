@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:disclosure_case:1.0.0",
+  "title": "DisclosureCase",
+  "description": "Coordination and publication workflow. Does not submit to vendors or CERT-In. Optional RVDCP-oriented preference fields are documentation aids only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "disclosure_case_id",
+    "state",
+    "claim_ids",
+    "contacts",
+    "events",
+    "external_identifiers"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "disclosure_case_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Internal disclosure id — not a CVE/CIVN."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "discovered",
+        "triaged",
+        "validated",
+        "duplicate_check",
+        "vendor_notified",
+        "coordinating",
+        "remediated_verified",
+        "published",
+        "closed",
+        "rejected",
+        "withdrawn"
+      ]
+    },
+    "claim_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contact_id", "role", "display_name"],
+        "properties": {
+          "contact_id": { "type": "string", "minLength": 1 },
+          "role": {
+            "type": "string",
+            "enum": ["vendor", "coordinator", "researcher", "other"]
+          },
+          "display_name": { "type": "string", "minLength": 1 },
+          "channel": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event_id", "event_type", "occurred_at", "summary"],
+        "properties": {
+          "event_id": { "type": "string", "minLength": 1 },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "discovered",
+              "triaged",
+              "validated",
+              "duplicate_reviewed",
+              "vendor_notified",
+              "vendor_acknowledged",
+              "coordinator_engaged",
+              "remediation_proposed",
+              "remediation_verified",
+              "published",
+              "closed",
+              "rejected",
+              "withdrawn",
+              "note"
+            ]
+          },
+          "occurred_at": { "type": "string", "format": "date-time" },
+          "summary": { "type": "string", "minLength": 1 },
+          "evidence_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "external_identifiers": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:external_identifier:1.0.0" }
+    },
+    "duplicate_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "summary"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["not_reviewed", "unique", "known", "unclear"]
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "references": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "anonymity_preference": {
+      "type": "string",
+      "enum": ["anonymous", "named", "unspecified"],
+      "description": "CERT-In preferred: whether the reporting party wants anonymity during coordination."
+    },
+    "credit_preference": {
+      "type": "string",
+      "enum": ["credit", "no_credit", "unspecified"],
+      "description": "CERT-In preferred: whether the reporting party wants mention in an advisory/note."
+    },
+    "publication_time_constraints": {
+      "type": "string",
+      "description": "Optional timing constraints for public discussion (blog, conference, etc.)."
+    },
+    "known_exploit_status": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "none_known",
+        "public_exploit_reported",
+        "active_exploitation_reported"
+      ]
+    },
+    "discovery_methodology": {
+      "type": "string",
+      "description": "How the issue was discovered (manual process note)."
+    },
+    "tools_used": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Tools used during discovery; supplement Environment.tools as needed."
+    },
+    "prior_disclosure_history": {
+      "type": "string",
+      "description": "Whether already reported to vendor/agency or planned; manual process note."
+    },
+    "notes": { "type": "string" }
+  }
+}

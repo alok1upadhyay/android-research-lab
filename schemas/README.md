@@ -1,10 +1,7 @@
 # JSON Schemas — versioning strategy
 
-Every document validated by this workbench MUST include:
-
-```json
-"schema_version": "1.0.0"
-```
+Every document validated by this workbench MUST include a pinned
+`schema_version` (AuthzProfile is the exception: it is a string enum).
 
 ## Rules
 
@@ -19,4 +16,13 @@ Every document validated by this workbench MUST include:
 4. **Breaking changes:** require a new major version (`2.0.0`) and a migration note
    in an ADR.
 
-M1 ships schema family **1.0.0** only.
+## Current family
+
+| Schema | Version | Notes |
+|--------|---------|-------|
+| Scope, Artifact, Environment, Evidence, Observation | 1.0.0 | M1 |
+| Claim, Case | 1.1.0 | M1.5 confirmation refs + collections |
+| AuthzProfile, AffectedProduct, ReproductionPackage, SeverityAssessment, DisclosureCase, ExternalIdentifier, SecretCandidate | 1.0.0 | M1.5 foundations |
+
+Core schemas remain platform-neutral. Android-specific tooling belongs in adapters,
+not required core fields.

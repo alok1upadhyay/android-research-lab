@@ -1,8 +1,9 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "case_id": "001-owned-android-inventory",
   "objective": "Establish reproducible SHA-256 identity and environment provenance for an owned training application debug artifact. No vulnerability assessment.",
   "state": "scoped",
+  "authz_profile": "training_lab",
   "scope": {
     "schema_version": "1.0.0",
     "authorisation": "Independently owned training application under operator control (hearing-companion-lab).",
@@ -86,5 +87,10 @@
     }
   ],
   "claims": [],
+  "affected_products": [],
+  "reproduction_packages": [],
+  "severity_assessments": [],
+  "secret_candidates": [],
+  "disclosure_cases": [],
   "findings": []
 }

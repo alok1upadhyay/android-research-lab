@@ -31,6 +31,11 @@
   sharing or committing.
 - Prefer hashes and structural descriptions over raw secret values in reports.
 - Keep unredacted material under ignored paths such as `local/`.
+- Follow the SecretCandidate ladder (ADR-0006): raw bytes → typed candidate →
+  static authenticity only → exposure context → separate human-confirmed Claim.
+- Do not validate third-party credentials against live services.
+- Observation/Claim text and SecretCandidate previews must use redacted forms
+  and evidence references — never raw secret values.
 
 ## Evidence integrity
 

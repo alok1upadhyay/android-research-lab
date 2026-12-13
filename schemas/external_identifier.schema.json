@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:external_identifier:1.0.0",
+  "title": "ExternalIdentifier",
+  "description": "Externally assigned publication IDs only. Never invent CVE/CIVN values. assigned_by is a human attestation of external assignment, not independently verified authority. Schema validation does not prove identifier authenticity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "external_identifier_id",
+    "system",
+    "assignment_status"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "external_identifier_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Internal record id — not a CVE/CIVN."
+    },
+    "system": {
+      "type": "string",
+      "enum": ["cve", "civn", "vendor_advisory", "other"]
+    },
+    "assignment_status": {
+      "type": "string",
+      "enum": ["pending", "assigned"]
+    },
+    "value": {
+      "type": ["string", "null"],
+      "description": "Assigned identifier when status is assigned; must be null when pending."
+    },
+    "assigned_by": {
+      "type": "string",
+      "description": "Human attestation of who/what assigned the identifier externally."
+    },
+    "assigned_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "assignment_status": { "const": "pending" } },
+        "required": ["assignment_status"]
+      },
+      "then": {
+        "properties": {
+          "value": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "assignment_status": { "const": "assigned" } },
+        "required": ["assignment_status"]
+      },
+      "then": {
+        "required": ["value", "assigned_by", "assigned_at"],
+        "properties": {
+          "value": { "type": "string", "minLength": 1 },
+          "assigned_by": { "type": "string", "minLength": 1 },
+          "assigned_at": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}

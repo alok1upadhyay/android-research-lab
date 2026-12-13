@@ -10,23 +10,32 @@ The repository directory is still named `android-research-lab` for continuity.
 
 Working samples, decoded trees and raw evidence stay under `local/` (Git-ignored).
 
-## M1 capabilities (current)
+## M1 / M1.5 capabilities (current)
 
-- JSON Schemas (`schema_version` **1.0.0**) for Scope, Artifact, Environment,
-  Evidence, Observation, Claim, and Case
+- JSON Schemas for Scope, Artifact, Environment, Evidence, Observation, Claim,
+  Case, AuthzProfile, AffectedProduct, ReproductionPackage, SeverityAssessment,
+  DisclosureCase, ExternalIdentifier, and SecretCandidate
+- Case/Claim family **1.1.0** — `confirmed` requires human confirmation, evidence,
+  impact, prerequisites, plus product / repro / severity references
+- SecretCandidate ladder + redaction policy (no live credential validation)
+- DisclosureCase lifecycle with ExternalIdentifier `pending`/`assigned`
+- CERT-In RVDCP field checklist mapping (documentation only)
 - `hash_sample.py` — streaming SHA-256; optional content-addressed store
 - `record_env.py` — OS/Python/tool versions (no secrets)
 - `validate_scope.py` — fail-closed M1 capabilities
-- `validate_case.py` — schema + human confirmation rules for `confirmed` claims
+- `validate_case.py` — schema + confirmation + disclosure foundation rules
 - Case `001-owned-android-inventory` — owned training APK identity only
 
-## M1 limitations
+## Limitations
 
 - No JADX/Frida/MobSF automation
+- No secret scanners or live credential checks (redaction is heuristic)
+- No CVSS arithmetic validation (vector/score/label consistency not verified)
+- No vendor / CERT-In submission automation
+- No CVE/CIVN generation or prediction
 - No workflow orchestrator / DAG
-- No AI review
-- No dynamic or network capabilities in Scope
-- No corroboration engine
+- No AI review; no OSINT collectors (OSINT is a deferred capability pack)
+- Schemas and tests passing does **not** mean disclosure readiness or publication
 
 ## Setup
 
@@ -55,13 +64,13 @@ python3 -m venv .venv
 ## Directory structure
 
 ```text
-docs/                 Methodology, safety, environment, ADRs
+docs/                 Methodology, safety, environment, ADRs, policy
 schemas/              JSON Schema contracts (core)
-scripts/python/       M1 utilities + srew package
+scripts/python/       Utilities + srew package
 cases/                Investigations
 cases/_template/      Copy for new cases
 reports/templates/    Report skeleton
-tests/                pytest suite
+tests/                pytest suite + synthetic fixtures
 local/                Samples and evidence (not committed)
 hooks/                Future Frida scripts (not a Python package named frida)
 ```
@@ -71,7 +80,8 @@ hooks/                Future Frida scripts (not a Python package named frida)
 - Analyse only authorised targets.
 - Prefer lab/emulator environments for untrusted samples.
 - Scanner or AI output is never automatic confirmation.
-- See `docs/safety-and-scope.md` and `docs/adr/`.
+- SecretCandidate is not a Claim; raw secrets stay out of observations/reports.
+- See `docs/safety-and-scope.md`, `docs/adr/`, and `docs/policy/`.
 
 ## Sibling repositories
 

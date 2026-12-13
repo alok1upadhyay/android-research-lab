@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "fixture-synthetic-disclosure",
+  "objective": "Synthetic fixture proving disclosure foundations without real secrets or products.",
+  "state": "running",
+  "authz_profile": "owned_assessment",
+  "scope": {
+    "schema_version": "1.0.0",
+    "authorisation": "Synthetic fixture under operator ownership/control for schema tests only; not a third-party target.",
+    "in_scope": ["Schema validation of disclosure foundations"],
+    "out_of_scope": ["Live services", "Real credentials", "Third-party CVD"],
+    "lab_only": true,
+    "capabilities": ["static.read", "static.hash", "env.record"]
+  },
+  "targets": [
+    {
+      "target_id": "synthetic-training-app",
+      "description": "Fictional training product for schema tests.",
+      "target_type": "application"
+    }
+  ],
+  "artifacts": [
+    {
+      "schema_version": "1.0.0",
+      "artifact_id": "art-syn-1",
+      "media_type": "application/octet-stream",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 4,
+      "source_path": "fixtures/synthetic.bin"
+    }
+  ],
+  "environments": [
+    {
+      "schema_version": "1.0.0",
+      "recorded_at": "2026-12-13T12:00:00+00:00",
+      "os": "Linux",
+      "os_version": "6.0",
+      "architecture": "x86_64",
+      "python_version": "3.12.0",
+      "tools": {}
+    }
+  ],
+  "evidence": [
+    {
+      "schema_version": "1.0.0",
+      "evidence_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 4,
+      "stored_path": "local/evidence/sha256/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "provenance": {
+        "source_path": "fixtures/synthetic.bin",
+        "method": "copy_from_source",
+        "recorded_at": "2026-12-13T12:00:00+00:00",
+        "notes": "Synthetic bytes only."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "OBS-SYN-1",
+      "statement": "Synthetic config contained an api_key assignment; value retained only in evidence and summarised as syn-…REDACTED.",
+      "observer": "human",
+      "evidence_ids": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "recorded_at": "2026-12-13T12:01:00+00:00"
+    }
+  ],
+  "secret_candidates": [
+    {
+      "schema_version": "1.0.0",
+      "secret_candidate_id": "SC-SYN-1",
+      "candidate_type": "api_key_like",
+      "ladder_stage": "exposure_assessed",
+      "confidence": "medium",
+      "redacted_preview": "syn-…REDACTED",
+      "evidence_ids": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "authenticity_assessment": "likely_placeholder",
+      "authenticity_method": "Static shape check only; no live authentication.",
+      "exposure_context": "Present in a local synthetic config resource.",
+      "linked_claim_id": "C-SYN-1",
+      "notes": "Fixture only — not a real credential."
+    }
+  ],
+  "affected_products": [
+    {
+      "schema_version": "1.0.0",
+      "affected_product_id": "AP-SYN-1",
+      "vendor": "Example Vendor",
+      "product": "Synthetic Training App",
+      "platform": "mobile",
+      "version": "0.0.1-synthetic",
+      "build": "fixture",
+      "version_range": "0.0.1-synthetic only"
+    }
+  ],
+  "reproduction_packages": [
+    {
+      "schema_version": "1.0.0",
+      "reproduction_package_id": "RP-SYN-1",
+      "steps": [
+        "Open the synthetic fixture case metadata.",
+        "Locate the redacted SecretCandidate and linked Claim.",
+        "Confirm no raw secret appears in observations."
+      ],
+      "environment_summary": "Offline lab; synthetic fixture; no network.",
+      "expected_result": "No unredacted secret material in case JSON text fields.",
+      "actual_result": "Only redacted_preview and evidence references are present.",
+      "evidence_ids": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  ],
+  "severity_assessments": [
+    {
+      "schema_version": "1.0.0",
+      "severity_assessment_id": "SA-SYN-1",
+      "method": "cvss_v3_1",
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "cvss_score": 4.0,
+      "severity_label": "medium",
+      "analyst_rationale": "Synthetic local exposure of a placeholder-shaped value; illustrative only."
+    }
+  ],
+  "claims": [
+    {
+      "schema_version": "1.1.0",
+      "claim_id": "C-SYN-1",
+      "statement": "Synthetic training app embeds an api_key-like string in a local resource (see SC-SYN-1 redacted preview).",
+      "status": "confirmed",
+      "confidence": "medium",
+      "evidence_ids": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "impact": "Illustrative local information disclosure of a placeholder credential shape.",
+      "prerequisites": "Access to the synthetic offline fixture artifact.",
+      "affected_product_id": "AP-SYN-1",
+      "reproduction_package_id": "RP-SYN-1",
+      "severity_assessment_id": "SA-SYN-1",
+      "confirmed_by": "human",
+      "confirmed_at": "2026-12-13T12:05:00+00:00"
+    }
+  ],
+  "disclosure_cases": [
+    {
+      "schema_version": "1.0.0",
+      "disclosure_case_id": "DC-SYN-1",
+      "state": "validated",
+      "claim_ids": ["C-SYN-1"],
+      "contacts": [
+        {
+          "contact_id": "CT-1",
+          "role": "researcher",
+          "display_name": "Synthetic Analyst",
+          "channel": "lab-notes"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "EV-1",
+          "event_type": "discovered",
+          "occurred_at": "2026-12-13T12:02:00+00:00",
+          "summary": "Synthetic candidate recorded."
+        },
+        {
+          "event_id": "EV-2",
+          "event_type": "validated",
+          "occurred_at": "2026-12-13T12:05:00+00:00",
+          "summary": "Human confirmed Claim C-SYN-1 against fixture evidence."
+        }
+      ],
+      "external_identifiers": [
+        {
+          "schema_version": "1.0.0",
+          "external_identifier_id": "EXT-SYN-CVE-1",
+          "system": "cve",
+          "assignment_status": "pending",
+          "value": null,
+          "notes": "No CVE invented; pending external assignment."
+        }
+      ],
+      "duplicate_assessment": {
+        "status": "not_reviewed",
+        "summary": "Synthetic fixture — duplicate search not applicable."
+      },
+      "anonymity_preference": "unspecified",
+      "credit_preference": "unspecified",
+      "publication_time_constraints": "None — synthetic fixture only.",
+      "known_exploit_status": "none_known",
+      "discovery_methodology": "Manual inspection of synthetic fixture metadata.",
+      "tools_used": ["validate_case.py"],
+      "prior_disclosure_history": "Not previously reported; synthetic only."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-SYN-1",
+      "claim_id": "C-SYN-1",
+      "summary": "Synthetic confirmed claim for validator coverage only."
+    }
+  ]
+}

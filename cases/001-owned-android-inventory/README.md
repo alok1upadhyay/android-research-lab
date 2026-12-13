@@ -18,6 +18,7 @@ No vulnerability assessment is performed in this case.
 | Item | Detail |
 |------|--------|
 | Authorisation | Independently owned training application (`hearing-companion-lab`) under operator control |
+| Authz profile | `training_lab` (Case schema 1.1.0) |
 | In scope | Static hashing; environment recording; schema-validated case metadata |
 | Out of scope | Network testing, dynamic instrumentation, decompilation automation, production systems |
 | Lab only | yes |

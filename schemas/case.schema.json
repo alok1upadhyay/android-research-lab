@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:srew:schema:case:1.0.0",
+  "$id": "urn:srew:schema:case:1.1.0",
   "title": "Case",
   "type": "object",
   "additionalProperties": false,
@@ -9,17 +9,22 @@
     "case_id",
     "objective",
     "state",
+    "authz_profile",
     "scope",
     "artifacts",
     "environments",
     "evidence",
     "observations",
-    "claims"
+    "claims",
+    "affected_products",
+    "reproduction_packages",
+    "severity_assessments",
+    "secret_candidates"
   ],
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "case_id": {
       "type": "string",
@@ -32,6 +37,9 @@
     "state": {
       "type": "string",
       "enum": ["draft", "scoped", "running", "blocked", "closed", "cancelled"]
+    },
+    "authz_profile": {
+      "$ref": "urn:srew:schema:authz_profile:1.0.0"
     },
     "scope": {
       "$ref": "urn:srew:schema:scope:1.0.0"
@@ -67,7 +75,27 @@
     },
     "claims": {
       "type": "array",
-      "items": { "$ref": "urn:srew:schema:claim:1.0.0" }
+      "items": { "$ref": "urn:srew:schema:claim:1.1.0" }
+    },
+    "affected_products": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:affected_product:1.0.0" }
+    },
+    "reproduction_packages": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:reproduction_package:1.0.0" }
+    },
+    "severity_assessments": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:severity_assessment:1.0.0" }
+    },
+    "secret_candidates": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:secret_candidate:1.0.0" }
+    },
+    "disclosure_cases": {
+      "type": "array",
+      "items": { "$ref": "urn:srew:schema:disclosure_case:1.0.0" }
     },
     "findings": {
       "type": "array",

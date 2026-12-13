@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "severity_assessment_id": "SA-CONTRADICTION-DEMO",
+  "method": "cvss_v3_1",
+  "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+  "cvss_score": 0.1,
+  "severity_label": "none",
+  "analyst_rationale": "SYNTHETIC FIXTURE ONLY: deliberately inconsistent vector/score/label to demonstrate that schema validation does not verify CVSS arithmetic or severity mapping. Do not treat a passing validate_document as CVSS correctness.",
+  "notes": "Accepted by design until an authoritative CVSS library is explicitly approved."
+}

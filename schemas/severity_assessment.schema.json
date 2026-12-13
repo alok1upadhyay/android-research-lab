@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srew:schema:severity_assessment:1.0.0",
+  "title": "SeverityAssessment",
+  "description": "Records analyst severity judgment. When method is a CVSS variant, cvss_vector is required. Schema validation does NOT verify that cvss_vector, cvss_score, and severity_label are mutually consistent — that requires an authoritative CVSS implementation (not bundled).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "severity_assessment_id",
+    "method",
+    "analyst_rationale"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "severity_assessment_id": { "type": "string", "minLength": 1 },
+    "method": {
+      "type": "string",
+      "enum": ["cvss_v3_1", "cvss_v4_0", "qualitative"]
+    },
+    "cvss_vector": {
+      "type": "string",
+      "description": "Required when method is a CVSS variant."
+    },
+    "cvss_score": { "type": "number" },
+    "severity_label": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "analyst_rationale": { "type": "string", "minLength": 1 },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "method": { "enum": ["cvss_v3_1", "cvss_v4_0"] }
+        },
+        "required": ["method"]
+      },
+      "then": {
+        "required": ["cvss_vector"],
+        "properties": {
+          "cvss_vector": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}
