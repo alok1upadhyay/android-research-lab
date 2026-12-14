@@ -10,7 +10,25 @@ The repository directory is still named `android-research-lab` for continuity.
 
 Working samples, decoded trees and raw evidence stay under `local/` (Git-ignored).
 
+## Authoritative documentation
+
+| Document | Purpose |
+|----------|---------|
+| [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | What we are building and why |
+| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Verified Git state and capability status |
+| [docs/roadmap/MILESTONES.md](docs/roadmap/MILESTONES.md) | Implementation roadmap (A–E aligned) |
+| [docs/learning/JD_LEARNING_ROADMAP.md](docs/learning/JD_LEARNING_ROADMAP.md) | Professional learning curriculum A–E |
+| [docs/adr/README.md](docs/adr/README.md) | Architecture decision index |
+| [docs/methodology.md](docs/methodology.md) | Investigation lifecycle |
+| [docs/safety-and-scope.md](docs/safety-and-scope.md) | Safety defaults |
+
+**Collaboration rule:** Before implementation tasks, identify the current commit,
+read project status, cite relevant ADRs, and state exact authorization.
+Git is the durable source of truth.
+
 ## M2.0 (current Android adapter start)
+
+Baseline commit: `535c3c2`
 
 - `scripts/python/srew_android/apk_inventory.py` — APK ZIP inventory + optional
   aapt/apksigner metadata (outputs under gitignored `local/android/`)
@@ -41,8 +59,9 @@ Working samples, decoded trees and raw evidence stay under `local/` (Git-ignored
 - No vendor / CERT-In submission automation
 - No CVE/CIVN generation or prediction
 - No workflow orchestrator / DAG
-- No AI review; no OSINT collectors (OSINT is a deferred capability pack)
+- No AI review; no OSINT collectors (OSINT architecture: [ADR-0011](docs/adr/ADR-0011-osint-capability-pack.md); implementation deferred)
 - Schemas and tests passing does **not** mean disclosure readiness or publication
+- Learning roadmap progress ≠ professional experience claims
 
 ## Setup
 
@@ -71,7 +90,7 @@ python3 -m venv .venv
 ## Directory structure
 
 ```text
-docs/                 Methodology, safety, environment, ADRs, policy
+docs/                 Charter, status, methodology, safety, ADRs, policy, learning, roadmap
 schemas/              JSON Schema contracts (core)
 scripts/python/       Utilities + srew package
 cases/                Investigations

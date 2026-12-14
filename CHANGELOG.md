@@ -8,9 +8,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Documentation consolidation (DOCS-01): project charter, status, milestones,
+  JD learning roadmap, ADR index, ADR-0011 OSINT capability pack (architecture
+  only). Pending commit.
+
+## [M2.0] — 2026-12-14
+
+Commit: `535c3c2`
+
+### Added
+
 - M2.0 Android APK inventory adapter (`srew_android.apk_inventory`), case
   `002-owned-android-static`, synthetic tests, and learning guide
   `docs/android/m2-apk-inventory.md`.
+
+## [M1.5] — 2026-12-13
+
+Commit: `68d4f19`
+
+### Added
+
 - M1.5-R1 audit corrections: claim-status semantics (ADR-0008), authz↔disclosure
   coupling (ADR-0010), migration policy (ADR-0009), expanded redaction heuristics,
   ExternalIdentifier assigned_by/at, RVDCP optional DisclosureCase fields,
@@ -19,9 +36,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   SeverityAssessment, DisclosureCase, ExternalIdentifier, SecretCandidate schemas;
   raised Claim confirmation gate; redaction helper; ADRs 0006–0007; CERT-In RVDCP
   field checklist (docs only); synthetic disclosure fixture and tests.
-- M1 evidence and scope spine: JSON Schemas 1.0.0, hash/env/validate utilities,
-  content-addressed evidence store, pytest suite, ADRs 0001–0005, and case
-  `001-owned-android-inventory` (hash/provenance metadata only).
 
 ### Changed
 
@@ -29,6 +43,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Case `001-owned-android-inventory` migrated to schema 1.1.0 with
   `authz_profile: training_lab` and empty M1.5 collections.
 - README reframed as Security Research Workbench (Android first adapter).
+
+## [M1] — 2026-12-13
+
+Commit: `0a7599d`
+
+### Added
+
+- M1 evidence and scope spine: JSON Schemas 1.0.0, hash/env/validate utilities,
+  content-addressed evidence store, pytest suite, ADRs 0001–0005, and case
+  `001-owned-android-inventory` (hash/provenance metadata only).
 
 ## [0.1.0] — 2026-12-12
 
