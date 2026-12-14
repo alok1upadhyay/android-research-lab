@@ -1,0 +1,47 @@
+{
+  "artifact": {
+    "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+    "size_bytes": 9511288
+  },
+  "decompile_version": "1.0.0",
+  "notes": [
+    "Decompilation is read-only relative to the input APK.",
+    "Raw JADX tree is gitignored under local/android/.",
+    "Reconstructed Java is approximate; verify critical paths in Smali.",
+    "Error counts use different units: tool error-event count vs post-hoc marked files (see decompilation_errors)."
+  ],
+  "output": {
+    "java_file_count": 6096,
+    "path": "$ANDROID_RESEARCH_LAB/local/android/002-owned-android-static/jadx",
+    "tree": {
+      "has_app_package": true,
+      "has_main_activity": true,
+      "has_resources": true,
+      "has_sources": true,
+      "java_file_count": 6096
+    }
+  },
+  "decompilation_errors": {
+    "tool_error_event_count": 225,
+    "tool_error_event_source": "CLI log line: ERROR - finished with errors, count: 225",
+    "marked_source_files": 88,
+    "marked_file_definition": "Distinct .java files under sources/ containing at least one of: JADX ERROR, Method not decompiled",
+    "marked_files_by_category": {
+      "application_hearingcompanionlab_android": 0,
+      "shared_hearingcompanionlab_shared": 0,
+      "compose_generated_app": 0,
+      "third_party": 88,
+      "unknown": 0
+    },
+    "jadx_error_comment_occurrences_in_sources": 143,
+    "units_note": "225 and 88 are not the same unit. 225 is JADX's process error-event count; 88 is a post-hoc count of distinct source files with failure markers. The saved CLI log has no per-event class list, so each of the 225 events cannot be individually attributed to the 88 files from available evidence.",
+    "reconciliation": "not_equated"
+  },
+  "run_id": "run-3978fbaffde9",
+  "tool": {
+    "exit_status": 3,
+    "name": "jadx",
+    "note": "Exit status 3 with Java sources present means partial decompilation errors occurred; it does not mean the run produced no usable application sources. Do not treat exit 3 as total failure.",
+    "version": "1.5.7"
+  }
+}

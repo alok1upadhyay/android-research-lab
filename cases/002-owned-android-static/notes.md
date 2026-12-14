@@ -1,4 +1,4 @@
-# Notes — 002-owned-android-static (M2.0 + M2.1)
+# Notes — 002-owned-android-static (M2.0–M2.2)
 
 ## Tool versions (this host)
 
@@ -7,9 +7,11 @@
 | aapt | Android Asset Packaging Tool, v0.2-13193326 (build-tools 36.0.0) |
 | apksigner | 0.9 |
 | apktool | 2.12.1 |
+| jadx / jadx-gui | 1.5.7 |
 | Python | 3.15.3 (project `.venv`) |
 | apk_inventory | inventory_version 1.0.0 |
 | apktool_decode | decode_version 1.0.0 |
+| jadx_decompile | decompile_version 1.0.0 |
 
 ## Verified APK facts (re-measured)
 
@@ -127,7 +129,7 @@ Registers: `p0`=this, `p1`=Bundle; `.locals 4`.
 ### Unresolved / next
 
 - Learner teach-back of `onCreate` Smali (Demo not claimed yet)
-- JADX correlation (M2.2)
+- Learner independent JADX call-chain teach-back (Demo not claimed yet)
 - Controlled minified/obfuscated experiment APK (separate build)
 
 ### Commands
@@ -139,4 +141,100 @@ apktool d "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-
 .venv/bin/python scripts/python/srew_android/apktool_decode.py \
   "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk"
 # (wrapper refuses overwrite if apktool/ already populated)
+```
+
+## M2.2 — JADX decompile & User Profile call chain (2026-12-14)
+
+| Field | Value |
+|-------|-------|
+| Input SHA-256 | `084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40` (verified) |
+| Input used | Content-addressed `local/evidence/sha256/<sha256>` (Gradle `outputs/apk/debug/` absent on this host; hash identical) |
+| JADX | 1.5.7 CLI + GUI available |
+| Command | `jadx -d local/android/002-owned-android-static/jadx --show-bad-code <apk>` |
+| Tool exit status | **3** — non-zero; sources still produced (not total failure) |
+| Duration | ~18–21 s wall |
+| Output (gitignored) | `$ANDROID_RESEARCH_LAB/local/android/002-owned-android-static/jadx` |
+| Java files | 6096 (includes libraries) |
+| MainActivity | `sources/…/android/MainActivity.java` present |
+
+### JADX error-count terminology (do not conflate)
+
+| Measure | Value | Unit / meaning |
+|---------|-------|----------------|
+| Tool error-event count | **225** | JADX CLI summary: `ERROR - finished with errors, count: 225` in `jadx-decompile-run-3978fbaffde9.log`. Process-level **error events**, not “files”. |
+| Marked source files | **88** | Post-hoc scan of `jadx/sources/**/*.java` for `JADX ERROR` / `Method not decompiled`. Distinct **files**. All 88 are third-party (`kotlin*` / `kotlinx*` / similar). |
+| Application / shared / app Compose marked files | **0** | Same marker scan under `com/hearingcompanionlab/**`. |
+| `JADX ERROR` comment occurrences | **143** | String count inside sources (a file may contain multiple). Third unit. |
+
+**Reconciliation:** 225 ≠ 88 ≠ 143. Different units. The saved log has **no per-event class list**, so available evidence **cannot** map each of the 225 events onto the 88 files. Do not claim they are the same count under two labels. Exit status **3** remains accurately recorded and is not minimized.
+
+### Classes located (exact JADX paths under `jadx/sources/`)
+
+| Role | Class | Module cue (`@Metadata`) |
+|------|-------|---------------------------|
+| Entry | `com/hearingcompanionlab/android/MainActivity.java` | `androidApp_debug` |
+| DI-ish wiring | `…/android/AppContainer.java` | `androidApp_debug` |
+| Route | `…/android/feature/userprofile/UserProfileRouteKt.java` | `androidApp_debug` |
+| Screen | `…/android/feature/userprofile/UserProfileScreenKt.java` | `androidApp_debug` |
+| ViewModel | `…/android/feature/userprofile/UserProfileViewModel.java` | `androidApp_debug` |
+| Load use case | `…/shared/domain/usecase/LoadUserProfileUseCase.java` | `shared_debug` |
+| Save use case | `…/shared/domain/usecase/SaveUserProfileUseCase.java` | `shared_debug` |
+| Repository API | `…/shared/domain/repository/UserProfileRepository.java` | `shared_debug` |
+| Repository impl | `…/shared/data/repository/UserProfileRepositoryImpl.java` | `shared_debug` |
+
+Source correlation (owned HCL tree at `$HEARING_COMPANION_LAB`): matching `.kt` files
+exist under `androidApp/…/userprofile/` and `shared/…/{domain,data}/`.
+
+### Verified load path
+
+| Hop | Evidence type | Evidence |
+|-----|---------------|----------|
+| VM ctor → `loadProfile()` | Direct | JADX `UserProfileViewModel` constructor |
+| `loadProfile` → coroutine | Framework | `launch$default` + `UserProfileViewModel$loadProfile$1` (JADX + Smali) |
+| Coroutine → `LoadUserProfileUseCase.invoke` | Direct (on field) | JADX suspend lambda; Smali invoke on use case |
+| Use case → `UserProfileRepository.getProfile` | Direct (interface) | JADX + Smali `invoke-interface` |
+| Impl returns `storedProfile` | Direct field | JADX/Smali/`UserProfileRepositoryImpl.kt` — **in-memory only** |
+
+Route wiring: `UserProfileRoute` → `AppContainer` use cases → `ViewModel.Factory`
+(JADX `UserProfileRouteKt` + Kotlin source).
+
+### Verified save path
+
+| Hop | Evidence type | Evidence |
+|-----|---------------|----------|
+| Screen `onSave` → actions row | Lambda/Compose | `UserProfileScreenKt` passes `onSave` |
+| Route `onSave = viewModel::saveProfile` | Method-ref → synthetic Function0 | Kotlin source; JADX `UserProfileRouteKt$…$4$1` |
+| `saveProfile()` validation + launch | Direct + coroutine | Blank name rejected; else `saveProfile$2` |
+| Coroutine → `SaveUserProfileUseCase.invoke` | Direct | JADX + Smali |
+| Use case → `saveProfile` on repository | Direct | JADX + Smali |
+| Impl assigns `storedProfile` | Direct field write | In-memory; **not** disk/DB/network |
+
+### Unresolved / caution
+
+- Compose click → `onSave` is **callback**, not a static `invoke-virtual` from a
+  single obvious Smali site without reading synthetic classes.
+- JADX WARN / type-inference noise inside coroutine bodies — confirm with Smali
+  for contested edges.
+- Tool reported **225 error events**; **88** third-party files carry failure
+  markers (0 app/shared). Do not equate those numbers. Investigate libraries
+  only when those libraries are in scope.
+- Independent learner Demo for call-chain teach-back: **not claimed**.
+
+### Three-way excerpt (`LoadUserProfileUseCase.invoke`)
+
+Kotlin: `suspend operator fun invoke() = userProfileRepository.getProfile()`
+
+JADX: `return this.userProfileRepository.getProfile(continuation);`
+
+Smali: `iget-object` repository field → `invoke-interface …->getProfile(Continuation)`.
+
+### Commands
+
+```bash
+jadx --version   # 1.5.7
+jadx-gui --version
+
+.venv/bin/python scripts/python/srew_android/jadx_decompile.py \
+  local/evidence/sha256/084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40
+# refuses overwrite if jadx/ already populated; use --force only deliberately
 ```

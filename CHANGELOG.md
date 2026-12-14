@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [M2.2] — 2026-12-14
+
+Commit: parent `cb85cd3` (hash recorded in Git history / project status after push)
+
+### Added
+
+- M2.2 JADX decompile adapter (`srew_android.jadx_decompile`), case 002
+  User Profile call-chain notes, learning guide
+  `docs/android/m2-jadx-call-chain.md`, and synthetic decompile tests.
+- Documented JADX count units: tool error-event count (225) versus marked
+  third-party source files (88); exit status 3 retained without minimization.
+
+## [M2.1] — 2026-12-14
+
+Commit: `cb85cd3`
+
 ### Added
 
 - M2.1 APKTool decode adapter (`srew_android.apktool_decode`), case 002 decode

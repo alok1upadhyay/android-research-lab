@@ -26,7 +26,17 @@ Working samples, decoded trees and raw evidence stay under `local/` (Git-ignored
 read project status, cite relevant ADRs, and state exact authorization.
 Git is the durable source of truth.
 
-## M2.1 (current — APKTool / Smali; uncommitted until review)
+## M2.2 (current — JADX / call-chain; uncommitted until review)
+
+- `scripts/python/srew_android/jadx_decompile.py` — JADX decompile into
+  gitignored `local/android/<case>/jadx/` (no silent overwrite; accepts
+  non-zero exit when Java sources were produced)
+- Case `002` User Profile load/save reconstruction notes
+- Learning guide: `docs/android/m2-jadx-call-chain.md`
+
+## M2.1 (APKTool / Smali)
+
+Baseline commit: `cb85cd3`
 
 - `scripts/python/srew_android/apktool_decode.py` — APKTool decode into
   gitignored `local/android/<case>/apktool/` (no silent overwrite)
@@ -60,7 +70,7 @@ Baseline commit: `535c3c2`
 
 ## Limitations
 
-- No JADX/Frida/MobSF automation (APKTool decode wrapper present; no rebuild)
+- No Frida/MobSF automation (APKTool + JADX wrappers present; no rebuild)
 - No secret scanners or live credential checks (redaction is heuristic)
 - No CVSS arithmetic validation (vector/score/label consistency not verified)
 - No vendor / CERT-In submission automation

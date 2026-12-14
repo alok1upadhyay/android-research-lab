@@ -1,7 +1,7 @@
 # Project Status — Security Research Workbench
 
 **Authoritative snapshot**
-**Git baseline:** `b4deb2e` parent; M2.1 lands on `main` in this revision
+**Git baseline:** parent `cb85cd3`; M2.2 lands on `main` in this revision
 **Freeze date:** 2026-12-14
 **Update rule:** revise this file whenever a milestone is completed or deferred.
 
@@ -14,8 +14,9 @@
 | M1.5 Disclosure Foundations | `68d4f19` | 2026-12-13 | Committed |
 | M2.0 Android APK Inventory | `535c3c2` | 2026-12-14 | Committed |
 | DOCS-01 Documentation freeze | `b4deb2e` | 2026-12-14 | Committed |
-| M2.1 APKTool + Smali | — | 2026-12-14 | Implementation completed (this commit) |
-| M2.2 JADX + logic reconstruction | — | — | **Not started** |
+| M2.1 APKTool + Smali | `cb85cd3` | 2026-12-14 | Committed |
+| M2.2 JADX + logic reconstruction | — | 2026-12-14 | Implementation completed (this commit) |
+| M2.3 Components / IPC / attack surface | — | — | **Not started** |
 
 ## Classification legend
 
@@ -34,24 +35,31 @@
 - Core JSON Schemas (Scope, Artifact, Environment, Evidence, Observation, Claim/Case 1.1.0, AuthzProfile, AffectedProduct, ReproductionPackage, SeverityAssessment, DisclosureCase, ExternalIdentifier, SecretCandidate)
 - `srew` library: paths, evidence store, schema load, validate rules, redaction
 - CLIs: `hash_sample.py`, `record_env.py`, `validate_scope.py`, `validate_case.py`
-- Android adapter: `srew_android.apk_inventory`, `srew_android.apktool_decode` (+ provisional execution records)
-- Cases `001-owned-android-inventory`, `002-owned-android-static` (inventory + APKTool decode metadata)
+- Android adapter: `srew_android.apk_inventory`, `srew_android.apktool_decode`, `srew_android.jadx_decompile` (+ provisional execution records)
+- Cases `001-owned-android-inventory`, `002-owned-android-static` (inventory + APKTool + JADX metadata; User Profile load/save call-chain notes)
 - ADRs 0001–0010 (Accepted); ADR-0011 (architecture only)
-- pytest suite (80 tests at M2.1)
+- pytest suite (91 tests at M2.2)
 - Methodology, safety, environment, CERT-In RVDCP checklist (docs only)
 - M2.0 learning guide: `docs/android/m2-apk-inventory.md`
-- M2.1 learning guide: `docs/android/m2-apktool-smali.md` (Smali extraction + Kotlin↔Smali comparison on owned HCL debug APK)
+- M2.1 learning guide: `docs/android/m2-apktool-smali.md`
+- M2.2 learning guide: `docs/android/m2-jadx-call-chain.md`
+
+### M2.2 JADX notes (implementation)
+
+- Decompile of owned debug APK produced **6,096** Java sources under gitignored `local/…/jadx/`.
+- Tool **exit status 3**; CLI reported **225 error events** (not the same unit as **88** third-party files with failure markers; **0** app/shared marked files). See case notes / `jadx-decompile.json`.
+- Application call-chain reconstruction for User Profile load/save is documented (in-memory `storedProfile`; no disk/DB/network persistence established).
 
 ## Partially implemented
 
-- Android platform adapter (inventory + APKTool decode; no JADX automation / Frida)
+- Android platform adapter (inventory + APKTool + JADX; no Frida / component-IPC automation)
 - Disclosure engineering (schemas + validation; no vendor/CERT submission)
 - Redaction (heuristics; not a full secret scanner)
 - Provisional Android execution records (adapter-local; not a core ToolRun schema)
 
 ## Planned (see roadmap)
 
-- M2.2+ static RE (JADX, components/IPC, call-chain reconstruction)
+- M2.3+ components, merged manifest, IPC and attack-surface review
 - Frida hooks pack and dynamic labs
 - MASVS/MASTG assessment workflows
 - Native/JNI/ELF/Ghidra path; malware behaviour labs (authorized samples)
@@ -74,7 +82,7 @@
 | APK as ZIP; inventory facts vs vulns | Demonstrated (M2.0 teaching + case 002) |
 | Manifest merger / exported ≠ vuln | Partially demonstrated (concepts) |
 | Smali / APKTool | Introductory concepts taught; basic teach-back completed; **independent Smali proficiency still developing** — full independent assessment **not** passed |
-| JADX call-chain analysis | Not demonstrated (tool may be installed) |
+| JADX call-chain analysis | Tooling + documented reconstruction implemented; **independent learner call-chain proficiency pending** — Demo **not** passed |
 | Frida Java/native hooks | Not demonstrated (Frida may be installed) |
 | Ghidra / ELF / YARA | Not demonstrated |
 | Independent malware investigation report | Not demonstrated |

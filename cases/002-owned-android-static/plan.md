@@ -1,4 +1,4 @@
-# Plan — 002-owned-android-static (M2.0 + M2.1)
+# Plan — 002-owned-android-static (M2.0–M2.2)
 
 ## Hypotheses
 
@@ -10,7 +10,10 @@
    (allowing for merged library contributions).
 3. If APKTool decodes the same APK, Smali for `MainActivity` will reflect the
    handwritten `onCreate` plus Kotlin/Compose compiler machinery.
-4. No vulnerability confirmation is expected in M2.0/M2.1; observations only.
+4. If JADX decompiles the same APK, User Profile domain/UI types remain
+   discoverable by name (minify off) and load/save can be traced to an
+   in-memory repository implementation.
+5. No vulnerability confirmation is expected in M2.0–M2.2; observations only.
 
 ## Methods
 
@@ -23,6 +26,8 @@
 | 5 | Source vs APK compare | manual notes | `notes.md` |
 | 6 | APKTool decode | `apktool` / `apktool_decode.py` | `local/…/apktool/` |
 | 7 | Smali vs Kotlin | manual teach-back | `notes.md` + learning guide |
+| 8 | JADX decompile | `jadx` / `jadx_decompile.py` | `local/…/jadx/` |
+| 9 | Call-chain reconstruction | JADX + Smali + Kotlin correlation | `notes.md` + M2.2 guide |
 
 ## Success criteria
 
@@ -31,13 +36,15 @@
 - [x] Source vs APK comparison documented
 - [x] APKTool decode with verified input hash and recorded tool version
 - [x] MainActivity Smali located and compared to Kotlin (notes + guide)
-- [ ] Learner teach-back of `onCreate` Smali (Demo — pending human)
+- [x] JADX decompile with verified input hash and recorded tool version
+- [x] User Profile load/save paths reconstructed with evidence per hop
+- [ ] Learner independent call-chain teach-back (Demo — pending human)
 - [ ] No Claims elevated to `confirmed` without M1.5 gate (none expected)
 
 ## Non-goals
 
-- JADX automation (M2.2)
+- Frida / dynamic execution
 - Rebuild/re-sign
-- Dynamic instrumentation
-- Declaring vulnerabilities from inventory/Smali alone
+- Declaring vulnerabilities from static readability alone
 - Obfuscation practice on this non-minified debug APK
+- Component/IPC deep dive (later milestone)
