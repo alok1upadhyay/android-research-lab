@@ -8,9 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Documentation consolidation (DOCS-01): project charter, status, milestones,
-  JD learning roadmap, ADR index, ADR-0011 OSINT capability pack (architecture
-  only). Pending commit.
+- M2.1 APKTool decode adapter (`srew_android.apktool_decode`), case 002 decode
+  metadata/notes, Smali learning guide `docs/android/m2-apktool-smali.md`, and
+  synthetic decode tests.
+
+## [DOCS-01] — 2026-12-14
+
+Commit: `b4deb2e`
+
+### Added
+
+- Documentation consolidation: project charter, status, milestones, JD learning
+  roadmap, ADR index, ADR-0011 OSINT capability pack (architecture only).
 
 ## [M2.0] — 2026-12-14
 

@@ -1,0 +1,41 @@
+{
+  "artifact": {
+    "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+    "size_bytes": 9511288
+  },
+  "decode_version": "1.0.0",
+  "notes": [
+    "Decode is read-only relative to the input APK (no rebuild/re-sign).",
+    "Raw decode tree is gitignored under local/android/.",
+    "Debug build: isMinifyEnabled false (release also false) — not an obfuscation lab."
+  ],
+  "output": {
+    "path": "$ANDROID_RESEARCH_LAB/local/android/002-owned-android-static/apktool",
+    "tree": {
+      "has_android_manifest": true,
+      "has_apktool_yml": true,
+      "has_assets": false,
+      "has_lib": true,
+      "has_res": true,
+      "smali_directories": [
+        "smali",
+        "smali_classes10",
+        "smali_classes11",
+        "smali_classes2",
+        "smali_classes3",
+        "smali_classes4",
+        "smali_classes5",
+        "smali_classes6",
+        "smali_classes7",
+        "smali_classes8",
+        "smali_classes9"
+      ]
+    }
+  },
+  "run_id": "run-m21-apktool-manual",
+  "tool": {
+    "exit_status": 0,
+    "name": "apktool",
+    "version": "2.12.1"
+  }
+}

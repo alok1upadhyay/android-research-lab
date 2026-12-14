@@ -26,7 +26,14 @@ Working samples, decoded trees and raw evidence stay under `local/` (Git-ignored
 read project status, cite relevant ADRs, and state exact authorization.
 Git is the durable source of truth.
 
-## M2.0 (current Android adapter start)
+## M2.1 (current — APKTool / Smali; uncommitted until review)
+
+- `scripts/python/srew_android/apktool_decode.py` — APKTool decode into
+  gitignored `local/android/<case>/apktool/` (no silent overwrite)
+- Case `002` decode metadata + Smali notes
+- Learning guide: `docs/android/m2-apktool-smali.md`
+
+## M2.0 (Android APK inventory)
 
 Baseline commit: `535c3c2`
 
@@ -53,7 +60,7 @@ Baseline commit: `535c3c2`
 
 ## Limitations
 
-- No JADX/Frida/MobSF automation
+- No JADX/Frida/MobSF automation (APKTool decode wrapper present; no rebuild)
 - No secret scanners or live credential checks (redaction is heuristic)
 - No CVSS arithmetic validation (vector/score/label consistency not verified)
 - No vendor / CERT-In submission automation

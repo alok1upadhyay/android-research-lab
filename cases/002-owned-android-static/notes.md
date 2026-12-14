@@ -1,4 +1,4 @@
-# Notes — 002-owned-android-static (M2.0)
+# Notes — 002-owned-android-static (M2.0 + M2.1)
 
 ## Tool versions (this host)
 
@@ -6,8 +6,10 @@
 |------|---------|
 | aapt | Android Asset Packaging Tool, v0.2-13193326 (build-tools 36.0.0) |
 | apksigner | 0.9 |
+| apktool | 2.12.1 |
 | Python | 3.15.3 (project `.venv`) |
 | apk_inventory | inventory_version 1.0.0 |
+| apktool_decode | decode_version 1.0.0 |
 
 ## Verified APK facts (re-measured)
 
@@ -89,3 +91,52 @@ metadata—record exit status and fallbacks; do not silently invent fields.
 ```
 
 Raw outputs (gitignored): `local/android/002-owned-android-static/raw/`
+
+## M2.1 — APKTool decode & Smali (2026-12-14)
+
+| Field | Value |
+|-------|-------|
+| Input SHA-256 | `084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40` (verified) |
+| Command | `apktool d … -o local/android/002-owned-android-static/apktool` |
+| Exit status | 0 |
+| APKTool | 2.12.1 |
+| Output (gitignored) | `$ANDROID_RESEARCH_LAB/local/android/002-owned-android-static/apktool` |
+| MainActivity Smali | `smali_classes9/com/hearingcompanionlab/android/MainActivity.smali` |
+| assets/ | absent (matches inventory) |
+| smali* dirs | 11 (matches 11 DEX) |
+
+### R8 / minify (HCL androidApp — read-only)
+
+| Build type | `isMinifyEnabled` |
+|------------|-------------------|
+| debug | not set → default **false** |
+| release | **false** explicitly |
+
+No module ProGuard/R8 keep files referenced. This APK teaches **readable Smali**, not
+obfuscation/shrinking/optimization labs. R8 method inlining is a separate
+optimization concept for later minified builds.
+
+### Kotlin → Smali (MainActivity.onCreate)
+
+Source calls: `super.onCreate` → `enableEdgeToEdge()` → `setContent { … }`.
+
+Smali shows: `invoke-super` onCreate; `EdgeToEdge;->enable$default` (Kotlin defaults);
+`ComposableSingletons$MainActivityKt` lambda + `setContent$default` (Compose compiler).
+Registers: `p0`=this, `p1`=Bundle; `.locals 4`.
+
+### Unresolved / next
+
+- Learner teach-back of `onCreate` Smali (Demo not claimed yet)
+- JADX correlation (M2.2)
+- Controlled minified/obfuscated experiment APK (separate build)
+
+### Commands
+
+```bash
+apktool d "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk" \
+  -o local/android/002-owned-android-static/apktool
+
+.venv/bin/python scripts/python/srew_android/apktool_decode.py \
+  "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk"
+# (wrapper refuses overwrite if apktool/ already populated)
+```
