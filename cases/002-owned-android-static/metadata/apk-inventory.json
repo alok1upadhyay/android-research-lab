@@ -1,0 +1,110 @@
+{
+  "artifact": {
+    "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+    "size_bytes": 9511288,
+    "source_path_sanitised": "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk"
+  },
+  "inventory_version": "1.0.0",
+  "local_raw_dir": "$ANDROID_RESEARCH_LAB/local/android/002-owned-android-static/raw/run-af3ad84eeed0",
+  "package_metadata": {
+    "activities_from_xmltree": [
+      {
+        "exported": true,
+        "name": "com.hearingcompanionlab.android.MainActivity"
+      },
+      {
+        "exported": true,
+        "name": "androidx.compose.ui.tooling.PreviewActivity"
+      }
+    ],
+    "application_label": "Hearing Companion Lab",
+    "available": true,
+    "exit_status": 1,
+    "launchable_activity": "com.hearingcompanionlab.android.MainActivity",
+    "launchable_activity_source": "aapt_xmltree_fallback",
+    "min_sdk": "26",
+    "notes": [
+      "aapt dump badging exited non-zero; metadata may be incomplete (common with unresolved resource references such as icons)."
+    ],
+    "package_name": "com.hearingcompanionlab.android",
+    "permissions": [
+      "com.hearingcompanionlab.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "target_sdk": "35",
+    "version_code": "1",
+    "version_name": "0.1.0"
+  },
+  "run_id": "run-af3ad84eeed0",
+  "signing": {
+    "available": true,
+    "exit_status": 0,
+    "notes": [
+      "Signer DN matches Android Debug certificate pattern; this indicates a debug keystore, not proof of production release."
+    ],
+    "schemes_mentioned": [
+      "Verified using v1 scheme (JAR signing): false",
+      "Verified using v2 scheme (APK Signature Scheme v2): true",
+      "Verified using v3 scheme (APK Signature Scheme v3): false"
+    ],
+    "signer_cert_sha256": "3e25ff9bbaeb042d5a9179099c5f16d957bc3eaa17365a48930ff9b126c73393",
+    "signer_dn": "C=US, O=Android, CN=Android Debug",
+    "signing_indicator": "android_debug_certificate_dn",
+    "verified": true
+  },
+  "structure": {
+    "abi_directories": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "asset_entry_count": 0,
+    "dex_count": 11,
+    "dex_names": [
+      "classes.dex",
+      "classes10.dex",
+      "classes11.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes6.dex",
+      "classes7.dex",
+      "classes8.dex",
+      "classes9.dex"
+    ],
+    "entry_count": 150,
+    "has_android_manifest": true,
+    "has_resources_arsc": true,
+    "native_lib_count": 4,
+    "resource_entry_count": 74,
+    "top_level": {
+      "AndroidManifest.xml": 1,
+      "DebugProbesKt.bin": 1,
+      "META-INF": 51,
+      "classes.dex": 1,
+      "classes10.dex": 1,
+      "classes11.dex": 1,
+      "classes2.dex": 1,
+      "classes3.dex": 1,
+      "classes4.dex": 1,
+      "classes5.dex": 1,
+      "classes6.dex": 1,
+      "classes7.dex": 1,
+      "classes8.dex": 1,
+      "classes9.dex": 1,
+      "kotlin": 7,
+      "lib": 4,
+      "res": 74,
+      "resources.arsc": 1
+    },
+    "total_uncompressed_bytes": 24291885,
+    "valid_zip": true
+  },
+  "tooling": {
+    "aapt_exit_status": 1,
+    "aapt_version": "Android Asset Packaging Tool, v0.2-13193326",
+    "apksigner_exit_status": 0,
+    "apksigner_version": "0.9"
+  }
+}

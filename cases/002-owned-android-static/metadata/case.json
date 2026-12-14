@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "002-owned-android-static",
+  "objective": "Produce a reproducible structural inventory of the owned Hearing Companion Lab debug APK and compare compiled package facts to Kotlin source configuration. No vulnerability confirmation.",
+  "state": "running",
+  "authz_profile": "training_lab",
+  "scope": {
+    "schema_version": "1.0.0",
+    "authorisation": "Independently owned training application under operator control (hearing-companion-lab).",
+    "in_scope": [
+      "Static APK ZIP inventory without extraction",
+      "aapt badging and apksigner certificate inspection when tools are available",
+      "SHA-256 hashing and sanitised case metadata"
+    ],
+    "out_of_scope": [
+      "Installing or executing the APK",
+      "APKTool decode / JADX decompilation (later M2 phases)",
+      "Frida / dynamic instrumentation",
+      "MobSF",
+      "Network testing",
+      "Live credential validation",
+      "Third-party disclosure"
+    ],
+    "lab_only": true,
+    "capabilities": ["static.read", "static.hash", "env.record"]
+  },
+  "targets": [
+    {
+      "target_id": "owned-training-app-debug-apk",
+      "description": "Owned hearing-companion-lab Android debug APK under study for static inventory.",
+      "target_type": "mobile_application"
+    }
+  ],
+  "artifacts": [
+    {
+      "schema_version": "1.0.0",
+      "artifact_id": "owned-debug-apk",
+      "media_type": "application/vnd.android.package-archive",
+      "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+      "size_bytes": 9511288,
+      "source_path": "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+      "notes": "Debug build artifact. Not committed. See metadata/apk-inventory.json."
+    }
+  ],
+  "environments": [],
+  "evidence": [
+    {
+      "schema_version": "1.0.0",
+      "evidence_id": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+      "sha256": "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+      "size_bytes": 9511288,
+      "stored_path": "local/evidence/sha256/084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40",
+      "provenance": {
+        "source_path": "$HEARING_COMPANION_LAB/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "method": "copy_from_source",
+        "recorded_at": "2026-12-13T08:30:37.299955+00:00",
+        "tool": "hash_sample.py",
+        "notes": "Content-addressed copy from M1; SHA matches M2.0 inventory re-hash."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "OBS-M20-1",
+      "statement": "Owned debug APK SHA-256 is 084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40 (9511288 bytes); valid ZIP with 150 file entries, 11 DEX files, AndroidManifest.xml and resources.arsc present; 0 assets; 4 native libs (androidx.graphics.path only) across arm64-v8a/armeabi-v7a/x86/x86_64.",
+      "observer": "tool",
+      "evidence_ids": [
+        "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40"
+      ],
+      "recorded_at": "2026-12-13T15:15:00+00:00"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "OBS-M20-2",
+      "statement": "aapt/apksigner inventory: package com.hearingcompanionlab.android versionName 0.1.0 versionCode 1; minSdk 26; targetSdk 35; label Hearing Companion Lab; permissions limited to app-private DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION (no INTERNET); launchable MainActivity recovered via xmltree fallback after badging exited non-zero on icon resource reference; signing verifies with Android Debug certificate SHA-256 3e25ff9bbaeb042d5a9179099c5f16d957bc3eaa17365a48930ff9b126c73393 (v2 scheme).",
+      "observer": "tool",
+      "evidence_ids": [
+        "084de19b5c925b427db3d53b8aa29b83ae2baa2c9a2142ffcb2d5f84c0992d40"
+      ],
+      "recorded_at": "2026-12-13T15:15:00+00:00"
+    }
+  ],
+  "claims": [],
+  "affected_products": [],
+  "reproduction_packages": [],
+  "severity_assessments": [],
+  "secret_candidates": [],
+  "disclosure_cases": [],
+  "findings": []
+}

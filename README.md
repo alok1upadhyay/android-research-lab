@@ -10,7 +10,14 @@ The repository directory is still named `android-research-lab` for continuity.
 
 Working samples, decoded trees and raw evidence stay under `local/` (Git-ignored).
 
-## M1 / M1.5 capabilities (current)
+## M2.0 (current Android adapter start)
+
+- `scripts/python/srew_android/apk_inventory.py` — APK ZIP inventory + optional
+  aapt/apksigner metadata (outputs under gitignored `local/android/`)
+- Case `002-owned-android-static` — owned debug APK structural inventory
+- Learning guide: `docs/android/m2-apk-inventory.md`
+
+## M1 / M1.5 capabilities
 
 - JSON Schemas for Scope, Artifact, Environment, Evidence, Observation, Claim,
   Case, AuthzProfile, AffectedProduct, ReproductionPackage, SeverityAssessment,

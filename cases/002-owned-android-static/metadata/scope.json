@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "authorisation": "Independently owned training application under operator control (hearing-companion-lab).",
+  "in_scope": [
+    "Static APK ZIP inventory without extraction",
+    "aapt badging and apksigner certificate inspection when tools are available",
+    "SHA-256 hashing and sanitised case metadata"
+  ],
+  "out_of_scope": [
+    "Installing or executing the APK",
+    "APKTool decode / JADX decompilation (later M2 phases)",
+    "Frida / dynamic instrumentation",
+    "MobSF",
+    "Network testing",
+    "Live credential validation",
+    "Third-party disclosure"
+  ],
+  "lab_only": true,
+  "capabilities": ["static.read", "static.hash", "env.record"]
+}

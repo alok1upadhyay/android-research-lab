@@ -49,7 +49,8 @@ cookies.txt
 *.bugreport
 *.trace
 
-# --- Local working tree (samples, decoded output, raw evidence) ---
+# --- Local working tree (samples, decoded output, raw evidence, Android runs) ---
+# Includes local/android/<case>/ inventory/decode/decompile trees.
 /local/**
 !/local/.gitkeep
 !/local/evidence/

@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- M2.0 Android APK inventory adapter (`srew_android.apk_inventory`), case
+  `002-owned-android-static`, synthetic tests, and learning guide
+  `docs/android/m2-apk-inventory.md`.
 - M1.5-R1 audit corrections: claim-status semantics (ADR-0008), authz↔disclosure
   coupling (ADR-0010), migration policy (ADR-0009), expanded redaction heuristics,
   ExternalIdentifier assigned_by/at, RVDCP optional DisclosureCase fields,
